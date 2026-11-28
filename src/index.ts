@@ -5,8 +5,7 @@ import * as THREE from 'three';
 // URL params
 const params = new URLSearchParams(location.search);
 const T0 = +(params.get('t') ?? 0) || 0;                               // optional start offset (seconds)
-const nameParam = (atob(params.get('name') || '')).trim().slice(0, 24);   // ?name= shown in green
-
+const nameParam = urlnameDecoder()
 // timing (seconds)
 const LOOP_PERIOD = 13.3;                       // bloom open/close + comet cycle
 const ASSEMBLE_DUR = 2.6;                       // rose forms from scattered cloud
@@ -528,3 +527,10 @@ function frame() {
   requestAnimationFrame(frame);
 }
 frame();
+function urlnameDecoder() {
+  try {
+    return (atob(params.get('name') || '')).trim().slice(0, 24);   // ?name= shown in green
+  } catch (err) {
+    return '';
+  }
+}
